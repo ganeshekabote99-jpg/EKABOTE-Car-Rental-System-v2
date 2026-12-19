@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Booking Receipt | EKABOTE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            padding: 30px;
+        }
+
+        .receipt {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+        }
+
+        h2 {
+            color: #172554;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 11px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            background: #172554;
+            color: white;
+        }
+
+        @media print {
+            .actions {
+                display: none;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>EKABOTE</h1>
+    <h2>Booking Receipt</h2>
+
+    <div class="detail">
+        <span>Booking ID</span>
+        <span th:text="${booking.id}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Customer Email</span>
+        <span th:text="${booking.customerEmail}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Car Name</span>
+        <span th:text="${booking.carName}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Pickup Date</span>
+        <span th:text="${booking.pickupDate}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Pickup Time</span>
+        <span th:text="${booking.pickupTime}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Return Date</span>
+        <span th:text="${booking.returnDate}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Return Time</span>
+        <span th:text="${booking.returnTime}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Price Per Day</span>
+        <span th:text="'₹' + ${booking.pricePerDay}"></span>
+    </div>
+
+    <div class="detail">
+        <span>Total Days</span>
+        <span th:text="${booking.totalDays}"></span>
+    </div>
+
+    <div class="detail total">
+        <span>Total Amount</span>
+        <span th:text="'₹' + ${booking.totalAmount}"></span>
+    </div>
+
+    <h2>Payment Details</h2>
+
+    <div th:if="${transaction != null}">
+
+        <div class="detail">
+            <span>Transaction ID</span>
+            <span th:text="${transaction.transactionId}"></span>
+        </div>
+
+        <div class="detail">
+            <span>Payment Method</span>
+            <span th:text="${transaction.paymentMethod}"></span>
+        </div>
+
+        <div class="detail">
+            <span>Payment Status</span>
+            <span class="status"
+                  th:text="${transaction.status}"></span>
+        </div>
+
+        <div class="detail">
+            <span>Transaction Date</span>
+            <span th:text="${transaction.transactionDate}"></span>
+        </div>
+
+    </div>
+
+    <div th:if="${transaction == null}">
+        <p>Payment not completed yet.</p>
+    </div>
+
+    <div class="actions">
+        <button onclick="window.print()">Print Receipt</button>
+        <a href="/my-bookings">My Bookings</a>
+    </div>
+
+</div>
+
+</body>
+</html>

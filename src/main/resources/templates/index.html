@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKABOTE | Car Rental</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #17243a;
+        }
+
+        nav {
+            background: #101d32;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #f5a623;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            min-height: 330px;
+            padding: 75px 8%;
+            color: white;
+            background: linear-gradient(90deg, #101d32dd, #101d3255),
+                url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600") center/cover;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #f5a623;
+            color: #101d32;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px 7%;
+        }
+
+        .container h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input,
+        select {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #carList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 23px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px #00000012;
+            transition: 0.2s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            background: #e5e8ed;
+            display: block;
+        }
+
+        .car-info {
+            padding: 17px;
+        }
+
+        .company {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .car-info h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .book {
+            display: block;
+            text-align: center;
+            background: #101d32;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .book:hover {
+            background: #f5a623;
+            color: #101d32;
+        }
+
+        footer {
+            text-align: center;
+            background: #101d32;
+            color: white;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 30px 5%;
+            }
+        }
+        .main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-links form {
+    display: inline;
+}
+
+.nav-button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.welcome {
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .main-nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+  <nav class="main-nav">
+    <div class="logo">EKA<span>BOTE</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#cars">Available Cars</a>
+
+        <div class="auth-links" th:if="${loggedIn}">
+            <a href="/my-bookings">My Bookings</a>
+            <a href="/my-transactions">My Transactions</a>
+
+            <span class="welcome"
+                  th:text="'Welcome, ' + ${customerName} + '!'">
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="nav-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+        <div class="auth-links" th:unless="${loggedIn}">
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </div>
+</nav>
+
+    <section class="hero">
+        <h1>Find Your Perfect Drive</h1>
+        <p>Explore our collection of cars and enjoy your journey.</p>
+        <a href="#cars">Explore Cars</a>
+    </section>
+
+    <section class="container" id="cars">
+        <h2>Explore Our Cars</h2>
+        <p class="subtitle">Choose from 47 popular car models.</p>
+        <div class="filters">
+            <input type="text" id="search" placeholder="Search car or company...">
+            <select id="category">
+                <option value="All">All Categories</option>
+                <option value="Hatchbacks">Hatchbacks</option>
+                <option value="SUVs & Crossovers">SUVs & Crossovers</option>
+                <option value="Sedans">Sedans</option>
+                <option value="MPVs / MUVs">MPVs / MUVs</option>
+                <option value="Electric Vehicles">Electric Vehicles</option>
+            </select>
+        </div>
+        <div id="carList"></div>
+    </section>
+
+    <footer>
+        <p>© 2026 EKABOTE Car Rental. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const cars = [
+            // Hatchbacks
+            { company: "Maruti Suzuki", name: "Swift", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7x6ovRWu8KS4Tm6-9viirua5isO4QFng_yb2iLVnelg&s=10" },
+            { company: "Maruti Suzuki", name: "Baleno", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI94yBvWn-M57yuWuOnTOOw0SlmG2bTfZ40zwp5oGLZg&s=10" },
+            { company: "Maruti Suzuki", name: "WagonR", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRMUTVGxMEya9QalwketgTFtWCpFP3PrKDUFxL2hbIFA&s=10" },
+            { company: "Maruti Suzuki", name: "Alto K10", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgByaV3Yq2Hr5VuO06_YLk24YiOydxUS0qgOaENn4y2Q&s=10" },
+            { company: "Hyundai", name: "Grand i10 Nios", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqhU_Uspe1u7NwO-U072znnsEd15Nn7SG0zSOku60K-g&s=10" },
+            { company: "Hyundai", name: "i20", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsPqW7UqTfaXxkYlDAHJgl051G1bgCgjn73a2A2UpiTg&s=10" },
+            { company: "Tata", name: "Tiago", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKs7amNGU4HpzjfTZCpxbtggTNZ_4JxQehAQt9XHwZiA&s=10" },
+            { company: "Tata", name: "Altroz", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFNRQproPH-WXX9UdJMMcCQ0cnofEcACh8Jz9ZPqFINw&s=10" },
+            { company: "Toyota", name: "Glanza", category: "Hatchbacks", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUQIK7eznZ4Ycn9GKolXHP-uJ8i4nKpUDBwca7EUuqBw&s=10" },
+
+            // SUVs & Crossovers
+            { company: "Tata", name: "Punch", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTbMfb5dYrfPH3HALRbRs-flSMqyom6Hus3OKqVESeBQ&s=10" },
+            { company: "Tata", name: "Nexon", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDx0iYeLR44feyg8jC1SzifjU_4h-pif-RYSDfyewtcA&s=10" },
+            { company: "Tata", name: "Harrier", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxn6pA6yH2SItfW_IfjydpRLP7WKhf-5Cm73tcpBPQPw&s=10" },
+            { company: "Tata", name: "Safari", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Dz8Du0bBY2ZDIj06f6e-sZ4oHltV2wAIlqhXnluOwQ&s=10" },
+            { company: "Tata", name: "Sierra", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-qZNTJ8Ys6zUqDhCx9zJQljeD0rNn8OsIMUsOi6Ik7w&s=10"},
+            { company: "Hyundai", name: "Creta", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-VUiyqgZ3sOrhCU6zXXcLVlrc_TU_oOZ8hQmE0DnYrw&s=10" },
+            { company: "Hyundai", name: "Venue", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTOUkzvHsOLisWE9DR1nZQcL8vCTf2ZHzbiRjkgo0Azg&s=10" },
+            { company: "Hyundai", name: "Exter", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1mqtpn2OIuDbSjq8YH3uWudo2OCm5vGxTMkoI4s1xrA&s=10" },
+            { company: "Maruti Suzuki", name: "Brezza", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD-M8xUaQeQUdLZbZG6YDdzb8v_skxfuGZLW-kcK0hBQ&s=10" },
+            { company: "Maruti Suzuki", name: "Fronx", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL7dB49r1X__gSNy6MRHvbu_v9Jrqfc8_09rh_1_m4wA&s=10" },
+            { company: "Mahindra", name: "Scorpio-N", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlbsqRTeIQW5sbvKp7sON1ZONqykNcUBKStwCLef_Ylw&s=10" },
+            { company: "Mahindra", name: "Thar", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxtJAvNh_l7pyBt57-G35CPLA2spCxkzRZO6unPPGhNA&s=10" },
+            { company: "Mahindra", name: "Thar Roxx", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRnxp8v2z5k06u3JEU1Yf7HPwraSNR-Aft4gOALvpyzQ&s=10" },
+            { company: "Mahindra", name: "XUV 3XO", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0kJcNpfOQryX7XCNomltZ9xICdnAjIh8gClp2ItEd9Q&s=10" },
+            { company: "Kia", name: "Seltos", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmv9-ohi6mTI29aeyB0Bv5QReV8tnYz5vlSwzev1pqSg&s=10" },
+            { company: "Kia", name: "Sonet", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSBYdoFwjpAS3dK_RhDR2srHOUeLs9waS_S9jY0Rmayw&s=10" },
+            { company: "Toyota", name: "Fortuner", category: "SUVs & Crossovers", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFcwPoKGQyGI0PiJ_xgELy9koS5YV1M87Dq9JFy7QJdw&s=10" },
+
+            // Sedans
+            { company: "Maruti Suzuki", name: "Dzire", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi0WXN3AUVubORZ7GIN8yudmC6sg983vV60VJVqjjebA&s=10" },
+            { company: "Honda", name: "City", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEnve8UcPnawnAf3hkAM2xt0EdMDybPQuO8qGxp17Z0w&s=10" },
+            { company: "Honda", name: "Amaze", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEoipTTQkPaTe9qvgs1DTDb5TqEDf86eWdgEJjahJp3g&s=10" },
+            { company: "Hyundai", name: "Verna", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWfAWitGvzQFSw3hemYMYCuum_SO5mM_t9mLDA-rWhxg&s=10" },
+            { company: "Volkswagen", name: "Virtus", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdY0Eov4dpZgaGXb6Ab8kOTzU43a3ZmXDr3aLwL8X90A&s=10" },
+            { company: "Skoda", name: "Slavia", category: "Sedans", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYL-BfbWBGJI8qD7HrvLwIexz9VZBwo3GzVxHKeTLfWw&s=10" },
+
+            // MPVs / MUVs
+            { company: "Maruti Suzuki", name: "Ertiga", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnHX1KDOsF5lI-V6WxGcuC2-XZLuwNb1l3BAEZxhQAqA&s=10" },
+            { company: "Maruti Suzuki", name: "XL6", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJJoM6FkwURK1-Uvv-JUJQXxrsWpurY1OAQaZTiN6yUg&s" },
+            { company: "Toyota", name: "Innova Crysta", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5KL8v_GXvuu8HG1YKgyN1QA1gDImYlnjyEI0kpExbsA&s=10" },
+            { company: "Toyota", name: "Innova Hycross", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAFmcjWxxPGR3WK7CbbwLFVwAHgx6QYhBZddGC_0W59w&s=10" },
+            { company: "Kia", name: "Carens", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjbnmBHZnj9IVoIrfij_oSpPhs79hyFvqnXppMQOMpcw&s=10" },
+            { company: "Renault", name: "Triber", category: "MPVs / MUVs", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8WhRLugKHagRaqxm1JKl8Bk4XJgEJ_0jrLpsuQt1Wvw&s=10" },
+
+            // Electric Vehicles
+            { company: "Tata", name: "Nexon EV", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDx0iYeLR44feyg8jC1SzifjU_4h-pif-RYSDfyewtcA&s=10" },
+            { company: "Tata", name: "Punch EV", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfzO1JDJ5d1FT9z1DeqGLC9qas4ZVLThrjv4jg1Ot5VA&s=10" },
+            { company: "Tata", name: "Tiago EV", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsKRzhgG8-DLOsZpxPO9R1atICe4TxweywlM48H1Qt9w&s=10" },
+            { company: "MG", name: "Windsor EV", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkoCjhIhSOwjQ_0W2RXZtjp5v0RXPv6fcZg_RvF_6eHg&s=10" },
+            { company: "MG", name: "Comet EV", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRluIxDA1t7vqRP_hv_-VeN9y47TU4m83q_6qR4oKmCw&s=10" },
+            { company: "Maruti Suzuki", name: "e Vitara", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD6pkVPtrPw7sAEIKsbvj-ueqSeKvPcOMHFv4Sy8V0dw&s=10" },
+            { company: "Mahindra", name: "XEV 9e", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI5hrybMQfNRuDfMM9dnowB-RNE7BOANapI4Z9_1bBdA&s=10" },
+            { company: "Hyundai", name: "Ioniq 5", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqU9eymnUchoGaIm8Qxdqk7NRs_BAhPcbOI1M6qvXNNg&s=10" },
+            { company: "BYD", name: "Atto 3", category: "Electric Vehicles", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxrrguRxb8btm9bccMEgP-Bt_oI3f6OFE_jlwcHSeC9w&s=10" }
+        ];
+
+        // Escape text before putting it into HTML
+        function esc(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // Clean placeholder showing the exact model name
+        function fallbackImage(car) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+        <rect width="640" height="420" fill="#101d32"/>
+        <circle cx="320" cy="180" r="45" fill="#1b2c48" stroke="#f5a623" stroke-width="2"/>
+        <path d="M295 190 C300 170, 340 170, 345 190 Z" fill="#f5a623"/>
+        <text x="50%" y="260" dominant-baseline="middle" text-anchor="middle" fill="#f5a623" font-family="Arial, sans-serif" font-size="24" font-weight="bold">${esc(car.company)}</text>
+        <text x="50%" y="295" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="20">${esc(car.name)}</text>
+    </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function showCars() {
+            const search = document.getElementById("search").value.toLowerCase().trim();
+            const category = document.getElementById("category").value;
+            const list = document.getElementById("carList");
+
+            // Price stays tied to the car's position in the master list
+            const matches = cars
+                .map((car, index) => ({ car, price: 1500 + index * 100, id: index }))
+                .filter(({ car }) => {
+                    const matchesSearch = (car.company + " " + car.name).toLowerCase().includes(search);
+                    const matchesCategory = category === "All" || car.category === category;
+                    return matchesSearch && matchesCategory;
+                });
+
+            if (matches.length === 0) {
+                list.innerHTML = `<p class="subtitle">No cars match your search.</p>`;
+                return;
+            }
+
+            list.innerHTML = matches.map(({ car, price, id }) => `
+        <div class="car-card">
+            <img
+                id="car-img-${id}"
+                src="${esc(car.image)}"
+                alt="${esc(car.company)} ${esc(car.name)}"
+                loading="lazy"
+            >
+            <div class="car-info">
+                <p class="company">${esc(car.company)}</p>
+                <h3>${esc(car.name)}</h3>
+                <p class="category">${esc(car.category)}</p>
+                <p class="price">
+                    ₹${price.toLocaleString("en-IN")}
+                    <small>/ day</small>
+                </p>
+                <a class="book"href="/book?carName=${encodeURIComponent(car.company + ' ' + car.name)}"> Book Now</a>
+            </div>
+        </div>
+    `).join("");
+
+            // If /images/... is not served at root (e.g. opened from disk), try relative static path before placeholder
+            matches.forEach(({ car, id }) => {
+                const img = document.getElementById(`car-img-${id}`);
+                if (!img) return;
+                img.onerror = () => {
+                    if (!img.dataset.retriedStatic) {
+                        img.dataset.retriedStatic = "1";
+                        img.src = `../src/main/resources/static${car.image}`;
+                        return;
+                    }
+                    img.onerror = null;
+                    img.src = fallbackImage(car);
+                };
+            });
+        }
+
+        document.getElementById("search").addEventListener("input", showCars);
+        document.getElementById("category").addEventListener("change", showCars);
+
+        showCars();
+    </script>
+
+</body>
+
+</html>

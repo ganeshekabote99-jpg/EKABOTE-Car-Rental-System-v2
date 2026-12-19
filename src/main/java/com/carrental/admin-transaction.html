@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Transactions | EKABOTE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            padding: 25px;
+        }
+        h1 {
+            text-align: center;
+            color: #172554;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #172554;
+            color: white;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>All Customer Transactions</h1>
+
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Customer Email</th>
+                <th>Booking ID</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="transaction : ${transactions}">
+                <td th:text="${transaction.transactionId}"></td>
+                <td th:text="${transaction.customerEmail}"></td>
+                <td th:text="${transaction.bookingId}"></td>
+                <td th:text="'₹' + ${transaction.amount}"></td>
+                <td th:text="${transaction.paymentMethod}"></td>
+                <td th:text="${transaction.status}"></td>
+                <td th:text="${transaction.transactionDate}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="7">No transactions found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/admin/bookings">← Back to Admin Bookings</a>
+</div>
+
+</body>
+</html>

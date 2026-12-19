@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Admin Bookings | EKABOTE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+        }
+
+        .top-actions {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .transactions-link {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #172554;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .transactions-link:hover {
+            background: #1e40af;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        button {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .approve {
+            background: #16a34a;
+        }
+
+        .reject {
+            background: #dc2626;
+        }
+
+        .approve:hover {
+            background: #15803d;
+        }
+
+        .reject:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>EKABOTE - Admin Bookings</h1>
+
+<div class="top-actions">
+    <a class="transactions-link" href="/admin/transactions">
+        View All Transactions
+    </a>
+</div>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Customer Email</th>
+            <th>Car Name</th>
+            <th>Pickup Date</th>
+            <th>Pickup Time</th>
+            <th>Return Date</th>
+            <th>Return Time</th>
+            <th>Price Per Day</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr th:each="booking : ${bookings}">
+
+            <td th:text="${booking.id}"></td>
+
+            <td th:text="${booking.customerEmail}"></td>
+
+            <td th:text="${booking.carName}"></td>
+
+            <td th:text="${booking.pickupDate}"></td>
+
+            <td th:text="${booking.pickupTime}"></td>
+
+            <td th:text="${booking.returnDate}"></td>
+
+            <td th:text="${booking.returnTime}"></td>
+
+            <td>
+                ₹<span th:text="${booking.pricePerDay}"></span>
+            </td>
+
+            <td>
+                ₹<span th:text="${booking.totalAmount}"></span>
+            </td>
+
+            <td th:text="${booking.status}"></td>
+
+            <td>
+                <form th:if="${booking.status == 'PENDING'}"
+                      th:action="@{/admin/booking/status}"
+                      method="post">
+
+                    <input type="hidden"
+                           name="bookingId"
+                           th:value="${booking.id}">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button class="approve"
+                            type="submit"
+                            name="status"
+                            value="APPROVED">
+                        Approve
+                    </button>
+
+                    <button class="reject"
+                            type="submit"
+                            name="status"
+                            value="REJECTED">
+                        Reject
+                    </button>
+
+                </form>
+
+                <span th:unless="${booking.status == 'PENDING'}">
+                    No Action
+                </span>
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(bookings)}">
+            <td colspan="11">No bookings available.</td>
+        </tr>
+
+    </tbody>
+</table>
+
+</div>
+
+</body>
+</html>
