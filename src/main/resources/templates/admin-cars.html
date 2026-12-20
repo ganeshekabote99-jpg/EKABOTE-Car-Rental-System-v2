@@ -1,0 +1,10 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage Car Prices | EKABOTE</title>
+<style>*{box-sizing:border-box}body{font:16px Arial,sans-serif;background:#f5f6f8;color:#172554;margin:0;padding:20px}main{max-width:1000px;margin:auto}.row,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.row{background:white;padding:14px;margin:8px 0;border-radius:8px}input,button{font:inherit;padding:9px;max-width:100%}button{background:#172554;color:white;border:0;border-radius:5px}</style>
+</head><body><main><h1>Manage daily prices</h1><p>Changes apply to new bookings. Existing bookings retain their original price.</p>
+<p role="alert" th:if="${error}" th:text="${error}"></p><p role="status" th:if="${message}" th:text="${message}"></p>
+<a href="/admin/bookings">Admin bookings</a>
+<div class="row" th:each="car : ${cars}"><strong th:text="${car.fullName}"></strong>
+<form th:action="@{/admin/cars/price}" method="post"><input type="hidden" name="carId" th:value="${car.id}">
+<label>Daily price (INR) <input name="dailyPrice" type="number" min="1" max="1000000" required th:value="${car.dailyPrice}"></label><button>Save</button></form></div>
+</main></body></html>

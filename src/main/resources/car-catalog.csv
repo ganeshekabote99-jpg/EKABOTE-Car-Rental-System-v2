@@ -1,0 +1,48 @@
+company,model,category,image,dailyPrice
+Maruti Suzuki,Swift,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7x6ovRWu8KS4Tm6-9viirua5isO4QFng_yb2iLVnelg&s=10,2500
+Maruti Suzuki,Baleno,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI94yBvWn-M57yuWuOnTOOw0SlmG2bTfZ40zwp5oGLZg&s=10,2800
+Maruti Suzuki,Wagon R,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRMUTVGxMEya9QalwketgTFtWCpFP3PrKDUFxL2hbIFA&s=10,2200
+Maruti Suzuki,Alto K10,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgByaV3Yq2Hr5VuO06_YLk24YiOydxUS0qgOaENn4y2Q&s=10,1800
+Hyundai,Grand i10 Nios,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqhU_Uspe1u7NwO-U072znnsEd15Nn7SG0zSOku60K-g&s=10,2300
+Hyundai,i20,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsPqW7UqTfaXxkYlDAHJgl051G1bgCgjn73a2A2UpiTg&s=10,2800
+Tata,Tiago,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKs7amNGU4HpzjfTZCpxbtggTNZ_4JxQehAQt9XHwZiA&s=10,2200
+Tata,Altroz,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFNRQproPH-WXX9UdJMMcCQ0cnofEcACh8Jz9ZPqFINw&s=10,2600
+Toyota,Glanza,Hatchbacks,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUQIK7eznZ4Ycn9GKolXHP-uJ8i4nKpUDBwca7EUuqBw&s=10,2700
+Tata,Punch,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTbMfb5dYrfPH3HALRbRs-flSMqyom6Hus3OKqVESeBQ&s=10,3250
+Tata,Nexon,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDx0iYeLR44feyg8jC1SzifjU_4h-pif-RYSDfyewtcA&s=10,3800
+Tata,Harrier,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxn6pA6yH2SItfW_IfjydpRLP7WKhf-5Cm73tcpBPQPw&s=10,5150
+Tata,Safari,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Dz8Du0bBY2ZDIj06f6e-sZ4oHltV2wAIlqhXnluOwQ&s=10,5500
+Tata,Sierra,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-qZNTJ8Ys6zUqDhCx9zJQljeD0rNn8OsIMUsOi6Ik7w&s=10,4500
+Hyundai,Creta,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-VUiyqgZ3sOrhCU6zXXcLVlrc_TU_oOZ8hQmE0DnYrw&s=10,4200
+Hyundai,Venue,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTOUkzvHsOLisWE9DR1nZQcL8vCTf2ZHzbiRjkgo0Azg&s=10,3600
+Hyundai,Exter,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1mqtpn2OIuDbSjq8YH3uWudo2OCm5vGxTMkoI4s1xrA&s=10,3200
+Maruti Suzuki,Brezza,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD-M8xUaQeQUdLZbZG6YDdzb8v_skxfuGZLW-kcK0hBQ&s=10,3600
+Maruti Suzuki,Fronx,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL7dB49r1X__gSNy6MRHvbu_v9Jrqfc8_09rh_1_m4wA&s=10,3050
+Mahindra,Scorpio-N,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlbsqRTeIQW5sbvKp7sON1ZONqykNcUBKStwCLef_Ylw&s=10,5500
+Mahindra,Thar,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxtJAvNh_l7pyBt57-G35CPLA2spCxkzRZO6unPPGhNA&s=10,5500
+Mahindra,Thar Roxx,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRnxp8v2z5k06u3JEU1Yf7HPwraSNR-Aft4gOALvpyzQ&s=10,8500
+Mahindra,XUV 3XO,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0kJcNpfOQryX7XCNomltZ9xICdnAjIh8gClp2ItEd9Q&s=10,3900
+Kia,Seltos,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmv9-ohi6mTI29aeyB0Bv5QReV8tnYz5vlSwzev1pqSg&s=10,4400
+Kia,Sonet,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSBYdoFwjpAS3dK_RhDR2srHOUeLs9waS_S9jY0Rmayw&s=10,3600
+Toyota,Fortuner,SUVs & Crossovers,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFcwPoKGQyGI0PiJ_xgELy9koS5YV1M87Dq9JFy7QJdw&s=10,5500
+Maruti Suzuki,Dzire,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi0WXN3AUVubORZ7GIN8yudmC6sg983vV60VJVqjjebA&s=10,3000
+Honda,City,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEnve8UcPnawnAf3hkAM2xt0EdMDybPQuO8qGxp17Z0w&s=10,3800
+Honda,Amaze,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEoipTTQkPaTe9qvgs1DTDb5TqEDf86eWdgEJjahJp3g&s=10,2950
+Hyundai,Verna,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWfAWitGvzQFSw3hemYMYCuum_SO5mM_t9mLDA-rWhxg&s=10,4000
+Volkswagen,Virtus,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdY0Eov4dpZgaGXb6Ab8kOTzU43a3ZmXDr3aLwL8X90A&s=10,4000
+Skoda,Slavia,Sedans,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYL-BfbWBGJI8qD7HrvLwIexz9VZBwo3GzVxHKeTLfWw&s=10,4000
+Maruti Suzuki,Ertiga,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnHX1KDOsF5lI-V6WxGcuC2-XZLuwNb1l3BAEZxhQAqA&s=10,4500
+Maruti Suzuki,XL6,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJJoM6FkwURK1-Uvv-JUJQXxrsWpurY1OAQaZTiN6yUg&s,4700
+Toyota,Innova Crysta,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5KL8v_GXvuu8HG1YKgyN1QA1gDImYlnjyEI0kpExbsA&s=10,5250
+Toyota,Innova Hycross,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAFmcjWxxPGR3WK7CbbwLFVwAHgx6QYhBZddGC_0W59w&s=10,5500
+Kia,Carens,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjbnmBHZnj9IVoIrfij_oSpPhs79hyFvqnXppMQOMpcw&s=10,4950
+Renault,Triber,MPVs / MUVs,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8WhRLugKHagRaqxm1JKl8Bk4XJgEJ_0jrLpsuQt1Wvw&s=10,3500
+Tata,Nexon EV,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDx0iYeLR44feyg8jC1SzifjU_4h-pif-RYSDfyewtcA&s=10,4550
+Tata,Punch EV,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfzO1JDJ5d1FT9z1DeqGLC9qas4ZVLThrjv4jg1Ot5VA&s=10,3800
+Tata,Tiago EV,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsKRzhgG8-DLOsZpxPO9R1atICe4TxweywlM48H1Qt9w&s=10,3200
+MG,Windsor EV,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkoCjhIhSOwjQ_0W2RXZtjp5v0RXPv6fcZg_RvF_6eHg&s=10,4500
+MG,Comet EV,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRluIxDA1t7vqRP_hv_-VeN9y47TU4m83q_6qR4oKmCw&s=10,2800
+Maruti Suzuki,e Vitara,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD6pkVPtrPw7sAEIKsbvj-ueqSeKvPcOMHFv4Sy8V0dw&s=10,5000
+Mahindra,XEV 9e,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI5hrybMQfNRuDfMM9dnowB-RNE7BOANapI4Z9_1bBdA&s=10,7000
+Hyundai,Ioniq 5,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqU9eymnUchoGaIm8Qxdqk7NRs_BAhPcbOI1M6qvXNNg&s=10,8000
+BYD,Atto 3,Electric Vehicles,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxrrguRxb8btm9bccMEgP-Bt_oI3f6OFE_jlwcHSeC9w&s=10,6500
